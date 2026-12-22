@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Application Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Application Tracker</h1>
+      <button id="themeToggle" class="theme-switch" role="switch" aria-label="Dark mode" title="Toggle dark / light mode"><span class="knob"></span></button>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search role, company, tech…">
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+      </select>
+      <select id="workplaceFilter">
+        <option value="">All workplace / job types</option>
+        <option>Full-time</option>
+        <option>Part-time</option>
+        <option>Contract</option>
+        <option>Internship</option>
+        <option>On-site</option>
+        <option>Remote</option>
+        <option>Hybrid</option>
+      </select>
+      <button id="manageStatuses" class="secondary">Manage statuses</button>
+      <button id="exportCsv">Export CSV</button>
+    </div>
+  </header>
+
+  <div id="summary"></div>
+  <p class="hint">Tip: right-click a job to mark it 🔥 hot — hot jobs stay at the top of the table.</p>
+
+  <div id="bulkBar" hidden>
+    <strong id="bulkCount"></strong>
+    <select id="bulkStatus"></select>
+    <button id="bulkApply">Change status</button>
+    <button id="bulkDelete" class="danger">Delete selected</button>
+    <button id="bulkClear" class="secondary">Clear selection</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th><input type="checkbox" id="selectAll" title="Select all shown"></th>
+        <th>Status</th>
+        <th data-sort="date">Date ▾</th>
+        <th data-sort="role">Role</th>
+        <th data-sort="company">Company</th>
+        <th data-sort="workplace">Workplace</th>
+        <th data-sort="salary">Salary</th>
+        <th>Required stack</th>
+        <th>Optional stack</th>
+        <th>Description</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" hidden>No applications yet. Press “Apply” on a LinkedIn job and it will show up here.</p>
+
+  <dialog id="statusDialog">
+    <form method="dialog">
+      <h2>Statuses</h2>
+      <p>Built-in statuses can't be removed. Custom statuses can be deleted when no application uses them.</p>
+      <ul id="statusList"></ul>
+      <label>New status <input id="newStatus" maxlength="30" placeholder="e.g. Offer received"></label>
+      <div class="actions">
+        <button type="button" id="addStatus">Add status</button>
+        <button value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail">
+    <form method="dialog">
+      <h2 id="dTitle"></h2>
+      <label>Role <input id="dRole"></label>
+      <label>Company <input id="dCompany"></label>
+      <label>Date <input id="dDate" type="date"></label>
+      <label>Workplace
+        <input id="dWorkplace" placeholder="e.g. Full-time, Hybrid, On-site">
+      </label>
+      <label>Salary <input id="dSalary" placeholder="None"></label>
+      <label>Required stack (comma separated) <input id="dReq"></label>
+      <label>Optional stack (comma separated) <input id="dOpt"></label>
+      <label>Job description <textarea id="dDesc" rows="14"></textarea></label>
+      <a id="dLink" target="_blank" rel="noopener">Open on LinkedIn</a>
+      <div class="actions">
+        <button id="dSave" value="save">Save</button>
+        <button value="cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

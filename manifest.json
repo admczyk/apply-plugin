@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "LinkedIn Application Tracker",
+  "version": "1.0.0",
+  "description": "Saves LinkedIn job offers when you press Apply, and tracks them in a local dashboard with CSV export.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkedin-application-tracker@local",
+      "strict_min_version": "91.0"
+    }
+  },
+  "permissions": ["storage", "unlimitedStorage", "<all_urls>"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.linkedin.com/*"],
+      "js": ["toast.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "16": "icons/suitcase.svg", "48": "icons/suitcase.svg", "96": "icons/suitcase.svg" },
+  "browser_action": {
+    "default_icon": "icons/suitcase.svg",
+    "default_title": "Open application dashboard"
+  }
+}
